@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=120GB
+#SBATCH --gpus=1
+#SBATCH --time=12:00:00
+#SBATCH --partition=mgc-mri
+#SBATCH --account=cxs1024_mri
+#SBATCH --job-name=cheb4_12g
+#SBATCH --output=%x_%j.out
+module load anaconda/2023.09
+source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+export PYTHONUNBUFFERED=1
+cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+python pde_fno_model.py --data-dir NSE_data_qp_all --epochs 100 --batch-size 4 --hidden 64 --n-layers 4 --n-spatial 2 --lr 1e-3 --t-window 20 --t-start 20 --no-global-channel --no-position --cheb-order 4 --test-geo triangular_with_a_notch_inc

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.npz
+*.npy
+*.h5
+*.mat
+*.nc
+*.out
+ckpts_*/
+checkpoints/
+*.png
+*.pdf
