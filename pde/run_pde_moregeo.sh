@@ -11,9 +11,9 @@
 #SBATCH --job-name=pde_moregeo
 #SBATCH --output=%x_%j.out
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 
 echo '=== Step 1: generate 8 extra geometries ==='
 python make_extra_geometries.py --out-dir GEO_files_extra

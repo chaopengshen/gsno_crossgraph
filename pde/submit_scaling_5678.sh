@@ -19,7 +19,7 @@
 # Original 4 training = 1,5,8,9
 # Add extras progressively (diverse shapes):
 
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 
 for N_TRAIN in 5 6 7 8; do
   case $N_TRAIN in
@@ -39,8 +39,8 @@ for N_TRAIN in 5 6 7 8; do
 #SBATCH --output=scale_${N_TRAIN}g_%j.out
 #SBATCH --exclude=p-mc-3471
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
+cd /storage/group/cxs1024/default/pde_crossgraph
 python -u pde_fno_model.py \
     --data-dir NSE_data_qp_all \
     --train-geos ${GEOS} \

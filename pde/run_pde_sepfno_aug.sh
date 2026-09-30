@@ -12,8 +12,8 @@
 #SBATCH --output=%x_%j.out
 
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 
 python pde_fno_model.py     --data-dir NSE_data_qp     --epochs 100     --batch-size 4     --hidden 64     --n-layers 4     --n-spatial 2     --lr 1e-3     --t-window 20     --t-start 20     --rotation-aug     --no-global-channel

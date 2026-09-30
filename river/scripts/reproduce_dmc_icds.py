@@ -23,8 +23,8 @@ from scipy.sparse.linalg import spsolve_triangular
 from pathlib import Path
 import time
 
-DATA_DIR  = Path('/storage/group/cxs1024/default/cxs1024/data/dmc/data_folder')
-OUT_DIR   = Path('/storage/group/cxs1024/default/cxs1024/data/dmc')
+DATA_DIR  = Path('/storage/group/cxs1024/default/pde_crossgraph/river_data/data/dmc/data_folder')
+OUT_DIR   = Path('/storage/group/cxs1024/default/pde_crossgraph/river_data/data/dmc')
 
 # dMC parameters (from dMC/conf/config.py)
 DT         = 3600.0    # seconds (1 hour)

@@ -1,13 +1,13 @@
 # Shared constants for SCGSNO training and inference.
 
 # ── Yangtze (default) data paths ────────────────────────────────────────────
-DMC_DATA  = "/storage/group/cxs1024/default/cxs1024/data/dmc/data_folder"
-DMC_OUT   = "/storage/group/cxs1024/default/cxs1024/data/dmc"
-GSNO_DATA = "/storage/group/cxs1024/default/cxs1024/river_GSNO/data"
+DMC_DATA  = "/storage/group/cxs1024/default/pde_crossgraph/river_data/data/dmc/data_folder"
+DMC_OUT   = "/storage/group/cxs1024/default/pde_crossgraph/river_data/data/dmc"
+GSNO_DATA = "/storage/group/cxs1024/default/pde_crossgraph/river_data/river_GSNO/data"
 
 # ── Mississippi data paths ──────────────────────────────────────────────────
-MISSI_RAW   = "/storage/group/cxs1024/default/hjj5218/other_people/cxs1024/missi_river"
-MISSI_DATA  = "/storage/group/cxs1024/default/cxs1024/river_GSNO/missi_data"
+MISSI_RAW   = "/storage/group/cxs1024/default/pde_crossgraph/river_data/missi_river"
+MISSI_DATA  = "/storage/group/cxs1024/default/pde_crossgraph/river_data/river_GSNO/missi_data"
 
 # ── Basin path registry ─────────────────────────────────────────────────────
 BASIN_PATHS = {

@@ -8,11 +8,11 @@ Per-task RMSE on raw m/s after denormalization.
 import argparse, json, math, os, sys, time
 import torch
 
-PDE_REPO = "/storage/group/cxs1024/default/cxs1024/pde_crossgraph"
+PDE_REPO = "/storage/group/cxs1024/default/pde_crossgraph"
 sys.path.insert(0, PDE_REPO)
 
 # Reuse the (working) machinery from the v1 script.
-sys.path.insert(0, "/storage/group/cxs1024/default/cxs1024/schmocker_bench/scripts")
+sys.path.insert(0, "/storage/group/cxs1024/default/schmocker_bench/scripts")
 from zero_shot_eval import (  # noqa: E402
     build_task_geom, build_sepfno_from_state, build_transolver_from_state,
     sepfno_forward, transolver_forward,

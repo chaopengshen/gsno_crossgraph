@@ -11,9 +11,9 @@
 #SBATCH --job-name=tr_os02
 #SBATCH --output=%x_%j.out
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 pip install einops 2>/dev/null
 echo "=== Transolver + exact hp_os02 recipe, 300ep ==="
 python transolver_baseline.py --data-dir NSE_data_qp --epochs 300 --batch-size 4 --hidden 128 --n-layers 5 --n-head 8 --slice-num 32 --lr 5e-5 --t-window 20 --t-start 20 --no-position --rotation-aug --bf-dropout 0.3 --omega-scale 0.2 --omega-noise 0.05 --grad-clip 1.0 --ckpt-dir ckpts_tr_os02

@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.tri import Triangulation
 import os
 
-DATA_DIR = "/storage/group/cxs1024/default/cxs1024/pde_crossgraph/NSE_data_15g"
+DATA_DIR = "/storage/group/cxs1024/default/pde_crossgraph/NSE_data_15g"
 
 # ---- Figure S3: vorticity rollouts on 5 geometries x 5 time instants ----
 S3_GEOS = [

@@ -10,7 +10,7 @@ out_dir = sys.argv[2]              # e.g. cylinder_flow_mgn/raw_dataset/cylinder
 n_train = int(sys.argv[3])         # e.g. 200
 n_test = int(sys.argv[4])          # e.g. 40
 
-per_task = f'/storage/group/cxs1024/default/cxs1024/schmocker_bench/modulus/datasets_per_task/{dataset}'
+per_task = f'/storage/group/cxs1024/default/schmocker_bench/modulus/datasets_per_task/{dataset}'
 done = []
 for d in sorted(os.listdir(per_task), key=lambda x: int(x.split('_')[1]) if x.startswith('task_') and x.split('_')[1].isdigit() else -1):
     if not d.startswith('task_'): continue

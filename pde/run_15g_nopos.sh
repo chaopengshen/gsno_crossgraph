@@ -13,9 +13,9 @@
 #SBATCH --output=%x_%j.out
 set -e
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 CK=ckpts_15g_nopos_new
 R=""
 if [ -d "$CK" ]; then

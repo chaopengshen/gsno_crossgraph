@@ -1,9 +1,9 @@
 import torch, numpy as np, sys, os, glob
 from collections import Counter
-sys.path.insert(0, '/storage/group/cxs1024/default/cxs1024/pde_crossgraph')
+sys.path.insert(0, '/storage/group/cxs1024/default/pde_crossgraph')
 from pde_fno_model import SepFNO, compute_boundary_features, build_adjacency
 
-data_dir = '/storage/group/cxs1024/default/cxs1024/pde_crossgraph/NSE_data_qp'
+data_dir = '/storage/group/cxs1024/default/pde_crossgraph/NSE_data_qp'
 d = torch.load(f'{data_dir}/nse_triangular_with_a_notch_inc.pt', map_location='cpu')
 verts = d['vertices'].numpy()
 tris = d['triangles'].numpy()
@@ -28,7 +28,7 @@ interior = (~is_boundary) & (dist_to_bnd >= 0.08)
 print(f'Nodes: {n}, Boundary: {is_boundary.sum()}, Near-bnd: {near_boundary.sum()}, Interior: {interior.sum()}')
 
 device = torch.device('cuda')
-ckpt_path = '/storage/group/cxs1024/default/cxs1024/pde_crossgraph/ckpts_hp_os02/SepFNO_ep300.pt'
+ckpt_path = '/storage/group/cxs1024/default/pde_crossgraph/ckpts_hp_os02/SepFNO_ep300.pt'
 ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
 
 # Figure out exact architecture from checkpoint keys

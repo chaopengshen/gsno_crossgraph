@@ -7,6 +7,6 @@
 #SBATCH --output=scale_6g_%j.out
 #SBATCH --exclude=p-mc-3471
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
+cd /storage/group/cxs1024/default/pde_crossgraph
 python -u pde_fno_model.py     --data-dir NSE_data_qp_all     --train-geos 0,1,2,5,8,9     --test-geo 12     --hidden 96 --cheb-order 6     --no-position     --rotation-aug --bf-dropout 0.3     --omega-scale 0.2 --omega-noise 0.05     --epochs 200     --ckpt-dir ckpts_scale_6g     --only-model SepFNO

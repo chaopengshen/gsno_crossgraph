@@ -13,12 +13,12 @@
 #SBATCH --output=%x_%j.out
 
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 
 # Unbuffered stdout so progress is visible in --output even on a long run.
 export PYTHONUNBUFFERED=1
 
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 
 # Usage: edit DATASETS / EPOCHS below, then `sbatch run_rigno.sh`.
 DATASETS=${DATASETS:-Heat-L-Sines}
@@ -29,7 +29,7 @@ BS=${BS:-4}
 HIDDEN=${HIDDEN:-64}
 
 python train_rigno.py \
-    --data-dir /storage/group/cxs1024/default/cxs1024/pde_crossgraph/rigno \
+    --data-dir /storage/group/cxs1024/default/pde_crossgraph/rigno \
     --datasets "$DATASETS" \
     --models   "$MODELS" \
     --epochs   "$EPOCHS" \

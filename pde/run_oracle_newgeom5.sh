@@ -10,9 +10,9 @@
 #SBATCH --output=%x_%A_%a.out
 set -e
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 GEOS=(car_with_semicircular_wheel_arches cup_shape square_spiral_bar stylized_pistol_geometry toothed_saw)
 G=${GEOS[$SLURM_ARRAY_TASK_ID]}
 echo "ORACLE for $G (config matched to f-series: 6 feat, gc=True, hidden 96, cheb 6)"

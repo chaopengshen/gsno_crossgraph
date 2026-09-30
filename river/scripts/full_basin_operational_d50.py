@@ -32,7 +32,7 @@ psp = torch.from_numpy(np.load(f"{bp['dmc_data']}/p_spatial.npy").astype('f'))
 uparea = torch.exp(sa[:, 6])
 aridity = sa[:, 5].numpy()
 
-missi_raw = "/storage/group/cxs1024/default/hjj5218/other_people/cxs1024/missi_river"
+missi_raw = "/storage/group/cxs1024/default/pde_crossgraph/river_data/missi_river"
 tm  = sp_sparse.load_npz(f"{bp['dmc_data']}/transfer_matrix_sparse.npz")
 qp_b = torch.load(f"{missi_raw}/q_prime_20100101_20101230.pt", map_location='cpu')
 if torch.is_tensor(qp_b): qp_b = qp_b.numpy()

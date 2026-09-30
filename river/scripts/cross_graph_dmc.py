@@ -24,8 +24,8 @@ sys.stdout.flush()
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 print(f"Device: {device}")
 
-DMC_DATA  = "/storage/group/cxs1024/default/cxs1024/data/dmc/data_folder"
-GSNO_DATA = "/storage/group/cxs1024/default/cxs1024/river_GSNO/data"
+DMC_DATA  = "/storage/group/cxs1024/default/pde_crossgraph/river_data/data/dmc/data_folder"
+GSNO_DATA = "/storage/group/cxs1024/default/pde_crossgraph/river_data/river_GSNO/data"
 
 # ── Settings ─────────────────────────────────────────────────────────────────
 N_FEAT     = 11

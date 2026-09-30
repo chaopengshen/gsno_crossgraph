@@ -228,7 +228,7 @@ def make_model(name, nf_dim, hidden, cheb_order):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data-dir', default='/storage/group/cxs1024/default/cxs1024/pde_crossgraph/rigno')
+    ap.add_argument('--data-dir', default='/storage/group/cxs1024/default/pde_crossgraph/rigno')
     ap.add_argument('--datasets', default='Heat-L-Sines,ACE,Wave-C-Sines,Wave-Layer',
                     help='comma-separated RIGNO dataset names')
     ap.add_argument('--models', default='SepFNO',

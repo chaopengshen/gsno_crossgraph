@@ -21,8 +21,8 @@ from matplotlib.colors import Normalize
 warnings.filterwarnings('ignore', category=FutureWarning)
 
 # ── Paths ──────────────────────────────────────────────────────────────────
-WORK = '/storage/group/cxs1024/default/cxs1024/river_GSNO'
-FLOWLINE_DIR = '/storage/group/cxs1024/default/hjj5218/source_data/shp/merit/flowline'
+WORK = '/storage/group/cxs1024/default/pde_crossgraph/river_data/river_GSNO'
+FLOWLINE_DIR = '/storage/group/cxs1024/default/pde_crossgraph/river_data/merit_flowline'
 OUT_PATH = os.path.join(WORK, 'results/paper_figs/fig_dual_basin_transfer.png')
 os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
 

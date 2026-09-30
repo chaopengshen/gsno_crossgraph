@@ -12,10 +12,10 @@
 #SBATCH --output=%x_%j.out
 
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
 
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 
 python pde_separation_model.py     --data-dir NSE_data_forced     --epochs 50     --batch-size 32     --hidden 128     --n-layers 6     --lr 1e-3     --nu 0.01     --max-t 200     --dt-steps 4,8
 

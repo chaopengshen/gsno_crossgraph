@@ -12,9 +12,9 @@
 #SBATCH --output=%x_%j.out
 set -e
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 # wait for all three seeded 5g runs to reach ep200 (up to 9h)
 for i in $(seq 1 108); do
   n=$(ls ckpts_seed_5g_s*/SepFNO_ep200.pt 2>/dev/null | wc -l)

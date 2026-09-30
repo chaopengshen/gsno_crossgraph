@@ -20,7 +20,7 @@ from train_rigno import (
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data-dir',  default='/storage/group/cxs1024/default/cxs1024/pde_crossgraph/rigno')
+    ap.add_argument('--data-dir',  default='/storage/group/cxs1024/default/pde_crossgraph/rigno')
     ap.add_argument('--dataset',   default='Heat-L-Sines')
     ap.add_argument('--checkpoint', default='rigno_runs/Heat-L-Sines_SepFNO_best.pt')
     ap.add_argument('--t-window',  type=int, default=10)

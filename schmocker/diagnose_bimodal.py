@@ -3,15 +3,15 @@ import json, os, sys, math
 import numpy as np
 import torch
 
-PDE = '/storage/group/cxs1024/default/cxs1024/pde_crossgraph'
-SCRIPTS = '/storage/group/cxs1024/default/cxs1024/schmocker_bench/scripts'
+PDE = '/storage/group/cxs1024/default/pde_crossgraph'
+SCRIPTS = '/storage/group/cxs1024/default/schmocker_bench/scripts'
 sys.path.insert(0, PDE)
 sys.path.insert(0, SCRIPTS)
 
 from zero_shot_eval import build_task_geom, build_sepfno_from_state, sepfno_forward
 
 # Load nopos eval result
-d = json.load(open('/storage/group/cxs1024/default/cxs1024/schmocker_bench/results/zsh_sepfno_nopos_ep30_std0_39.json'))
+d = json.load(open('/storage/group/cxs1024/default/schmocker_bench/results/zsh_sepfno_nopos_ep30_std0_39.json'))
 sorted_tasks = sorted(d['per_task'].items(), key=lambda x: x[1])
 
 # Pick best 3 (skip the trivial near-zero ones if same RMSE) and worst 3
@@ -24,7 +24,7 @@ for t, v in worst: print(f'  task_{t}: {v*1e3:7.2f} x1e-3')
 
 # Stats per task
 def task_stats(idx, label):
-    pt = f'/storage/group/cxs1024/default/cxs1024/pde_crossgraph/Schmocker_std_global/nse_task_{idx}.pt'
+    pt = f'/storage/group/cxs1024/default/pde_crossgraph/Schmocker_std_global/nse_task_{idx}.pt'
     data = torch.load(pt, map_location='cpu', weights_only=False)
     omega = data['omega_history']  # (1, N, T) z-scored
     verts = data['vertices']  # (N, 2)
@@ -53,7 +53,7 @@ for t, _ in worst: task_stats(int(t), 'WORST ')
 print()
 print('=== per-step error within window for WORST task ===')
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
-ck = torch.load('/storage/group/cxs1024/default/cxs1024/schmocker_bench/ckpts_sepfno_v3_nopos/SepFNO_ep30.pt', map_location=device, weights_only=False)
+ck = torch.load('/storage/group/cxs1024/default/schmocker_bench/ckpts_sepfno_v3_nopos/SepFNO_ep30.pt', map_location=device, weights_only=False)
 state = ck['model'] if isinstance(ck, dict) and 'model' in ck else ck
 model, _ = build_sepfno_from_state(state)
 model = model.to(device)
@@ -67,7 +67,7 @@ T_start = 20
 
 with torch.no_grad():
     for tid in [14, 33, 31, 4]:  # 2 worst, 2 best
-        pt = f'/storage/group/cxs1024/default/cxs1024/pde_crossgraph/Schmocker_std_global/nse_task_{tid}.pt'
+        pt = f'/storage/group/cxs1024/default/pde_crossgraph/Schmocker_std_global/nse_task_{tid}.pt'
         data = torch.load(pt, map_location='cpu', weights_only=False)
         omega = data['omega_history'].to(device)
         if omega.shape[2] < T_start + 2*T_w:

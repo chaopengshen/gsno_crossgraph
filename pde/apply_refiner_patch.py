@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply PDE-Refiner support to pde_fno_model_amp.py - surgical, idempotent."""
 
-PATH = '/storage/group/cxs1024/default/cxs1024/pde_crossgraph/pde_fno_model_amp.py'
+PATH = '/storage/group/cxs1024/default/pde_crossgraph/pde_fno_model_amp.py'
 src = open(PATH).read()
 orig_lines = len(src.splitlines())
 

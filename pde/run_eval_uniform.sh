@@ -12,9 +12,9 @@
 #SBATCH --output=%x_%j.out
 set -e
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 if [ "$WAIT9G" = "1" ]; then
   for i in $(seq 1 72); do
     [ -f ckpts_9g_ep200uniform/SepFNO_ep200.pt ] && { echo "9g ready"; break; }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stage 2 patch."""
-PATH = '/storage/group/cxs1024/default/cxs1024/pde_crossgraph/pde_fno_model_amp.py'
+PATH = '/storage/group/cxs1024/default/pde_crossgraph/pde_fno_model_amp.py'
 src = open(PATH).read()
 orig_lines = len(src.splitlines())
 n_changes = 0

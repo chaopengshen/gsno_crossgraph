@@ -10,9 +10,9 @@
 #SBATCH --job-name=transolver
 #SBATCH --output=%x_%j.out
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 pip install einops 2>/dev/null
 echo "=== Transolver WITH position (standard) ==="
 python transolver_baseline.py --data-dir NSE_data_qp --epochs 100 --batch-size 4 --hidden 128 --n-layers 5 --n-head 8 --slice-num 32 --lr 1e-3 --t-window 20 --t-start 20

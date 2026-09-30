@@ -1,10 +1,10 @@
 import torch, numpy as np, sys
 from collections import Counter
-sys.path.insert(0, "/storage/group/cxs1024/default/cxs1024/pde_crossgraph")
+sys.path.insert(0, "/storage/group/cxs1024/default/pde_crossgraph")
 from pde_fno_model import compute_boundary_features
 from transolver_baseline import Transolver
 
-data_dir = "/storage/group/cxs1024/default/cxs1024/pde_crossgraph/NSE_data_qp"
+data_dir = "/storage/group/cxs1024/default/pde_crossgraph/NSE_data_qp"
 d = torch.load(f"{data_dir}/nse_triangular_with_a_notch_inc.pt", map_location="cpu")
 verts = d["vertices"].numpy()
 tris = d["triangles"].numpy()

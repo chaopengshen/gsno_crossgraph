@@ -12,9 +12,9 @@
 #SBATCH --output=%x_%j.out
 
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 ln -sf /storage/group/cxs1024/default/shared/Graph_solvers/GEO_files .
 
 python generate_nse_data.py     --geo-dir GEO_files     --out-dir NSE_data     --n-sample 50     --nu 0.01     --t-end 9.0     --n-steps 1000     --save-every 4

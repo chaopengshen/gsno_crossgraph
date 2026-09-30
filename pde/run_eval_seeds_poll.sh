@@ -13,9 +13,9 @@
 #SBATCH --output=%x_%j.out
 set -e
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 # wait until at least 3 of the 5g seed checkpoints exist (or 7.5h)
 for i in $(seq 1 90); do
   n=$(ls ckpts_seed_5g_s*/SepFNO_ep100.pt 2>/dev/null | wc -l)

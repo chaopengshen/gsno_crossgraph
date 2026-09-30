@@ -12,9 +12,9 @@
 #SBATCH --output=%x_%j.out
 
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 
 # Step 1: Generate data with lower viscosity and stronger forcing
 python generate_burger_data.py     --geo-dir GEO_files     --out-dir Burger_data_lownu     --n-sample 50     --nu 0.05     --t-end 1.0     --n-steps 4000     --save-every 40     --forcing-amp 5.0

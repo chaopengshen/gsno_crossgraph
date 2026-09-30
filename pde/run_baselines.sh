@@ -3,9 +3,9 @@
 #SBATCH --time=16:00:00 --partition=mgc-mri --account=cxs1024_mri --exclude=p-mc-3471
 #SBATCH --job-name=baselines --output=%x_%j.out
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 # Runs SepFNO, GCN_FNO, MLP_FNO, GraphSAGE_FNO, MeshGraphNet
 # Uses tuned aug recipe for SepFNO; baselines get same data but no aug
 python pde_fno_model.py --data-dir NSE_data_qp --epochs 200 --batch-size 4 \

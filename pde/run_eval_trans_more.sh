@@ -13,9 +13,9 @@
 #SBATCH --output=%x_%j.out
 set -e
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 G=car_with_semicircular_wheel_arches,cup_shape,square_spiral_bar,stylized_pistol_geometry,toothed_saw
 echo '######## A: matched-aug curve, ALL 5-layer, ep200 (capacity-matched 5 points) ########'
 python -u eval_multigeo_trans.py --data-dir NSE_data_newgeom5 --test-geos $G   --ckpts ckpts_trans_4g_lr3e5/Transolver_cross-geo_ep200.pt:4g,ckpts_trans_6g_lr3e5/Transolver_cross-geo_ep200.pt:6g,ckpts_trans_7g_lr3e5/Transolver_cross-geo_ep200.pt:7g,ckpts_trans_9g_lr3e5/Transolver_cross-geo_ep200.pt:9g,ckpts_trans_15g_lr3e5/Transolver_cross-geo_ep200.pt:15g   --batch-size 2 --out multigeo_trans_aug_curve.json

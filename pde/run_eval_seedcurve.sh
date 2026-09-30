@@ -12,9 +12,9 @@
 #SBATCH --output=%x_%j.out
 set -e
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 # wait for all 9 new seed runs to reach ep100 (up to 8h)
 for i in $(seq 1 96); do
   n=$(ls ckpts_seed_6g_s*/SepFNO_ep100.pt ckpts_seed_7g_s*/SepFNO_ep100.pt ckpts_seed_9g_s*/SepFNO_ep100.pt 2>/dev/null | wc -l)

@@ -10,8 +10,8 @@ import argparse, json, os, sys, time, math
 import numpy as np
 import torch
 
-PDE = '/storage/group/cxs1024/default/cxs1024/pde_crossgraph'
-SCRIPTS = '/storage/group/cxs1024/default/cxs1024/schmocker_bench/scripts'
+PDE = '/storage/group/cxs1024/default/pde_crossgraph'
+SCRIPTS = '/storage/group/cxs1024/default/schmocker_bench/scripts'
 sys.path.insert(0, PDE)
 sys.path.insert(0, SCRIPTS)
 

@@ -23,7 +23,7 @@ import time
 import numpy as np
 import torch
 
-PDE_REPO = "/storage/group/cxs1024/default/cxs1024/pde_crossgraph"
+PDE_REPO = "/storage/group/cxs1024/default/pde_crossgraph"
 sys.path.insert(0, PDE_REPO)
 
 # IMPORTANT: import SepFNO from the AMP/MoE-capable module so MoE expert weights

@@ -122,7 +122,7 @@ def salvage_one(task_dir, modulus_root):
 def main():
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(1)
-    modulus_root = '/storage/group/cxs1024/default/cxs1024/schmocker_bench/modulus'
+    modulus_root = '/storage/group/cxs1024/default/schmocker_bench/modulus'
     if sys.argv[1] == '--all':
         root = sys.argv[2]
         for task_dir in sorted(glob.glob(os.path.join(root, 'task_*'))):

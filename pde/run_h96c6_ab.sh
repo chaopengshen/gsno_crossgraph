@@ -8,9 +8,9 @@
 #SBATCH --account=cxs1024_mri
 #SBATCH --exclude=p-mc-3471
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 #SBATCH --time=12:00:00
 #SBATCH --job-name=h96c6_ab
 #SBATCH --output=%x_%j.out

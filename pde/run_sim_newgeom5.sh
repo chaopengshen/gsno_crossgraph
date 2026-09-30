@@ -9,9 +9,9 @@
 #SBATCH --output=%x_%j.out
 set -e
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 # Family-A parameters (match the 10 original geometries the f-series trained on):
 #   nu=0.01, forcing_amp=5.0, n_sample=50, t_end=9.0, n_steps=1000, save_every=4 -> T=251
 python -u generate_nse_data.py   --geo-dir GEO_files_newgeom5   --out-dir NSE_data_newgeom5   --n-sample 50 --nu 0.01 --forcing-amp 5.0   --t-end 9.0 --n-steps 1000 --save-every 4

@@ -9,6 +9,6 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --exclude=p-mc-3471
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
+cd /storage/group/cxs1024/default/pde_crossgraph
 python plot_nse_figs.py

@@ -13,9 +13,9 @@
 #SBATCH --output=%x_%A_%a.out
 set -e
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 # 9 geometries: identical to the fser200 9g pool
 G9='L_shape,ellipse_triangle_hole,meshrectangle_triangle_hole,rectangle_triangle_circle_holes,six_petal_flower_circular_hole,hourglass,crescent_shape_V2,sinusoidal_channel,star_shape'
 case $SLURM_ARRAY_TASK_ID in

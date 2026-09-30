@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.tri as mtri
 
-outdir = "/storage/group/cxs1024/default/cxs1024/pde_crossgraph"
+outdir = "/storage/group/cxs1024/default/pde_crossgraph"
 
 # NSE
 geos = ["nse_ellipse_triangle_hole", "nse_six_petal_flower_circular_hole", "nse_triangular_with_a_notch_inc"]

@@ -1,6 +1,6 @@
 import os, glob, json, torch
-src = '/storage/group/cxs1024/default/cxs1024/pde_crossgraph/Schmocker_std_global'
-dst = '/storage/group/cxs1024/default/cxs1024/pde_crossgraph/Schmocker_std_balanced'
+src = '/storage/group/cxs1024/default/pde_crossgraph/Schmocker_std_global'
+dst = '/storage/group/cxs1024/default/pde_crossgraph/Schmocker_std_balanced'
 os.makedirs(dst, exist_ok=True)
 import shutil
 shutil.copy(os.path.join(src, 'norm_stats.json'), os.path.join(dst, 'norm_stats.json'))

@@ -11,9 +11,9 @@
 #SBATCH --job-name=os_oracle
 #SBATCH --output=%x_%j.out
 module load anaconda/2023.09
-source activate /storage/group/cxs1024/default/cxs1024/conda_envs/pde_env
+source activate /storage/group/cxs1024/default/pde_crossgraph/conda_env/pde_env
 export PYTHONUNBUFFERED=1
-cd /storage/group/cxs1024/default/cxs1024/pde_crossgraph
+cd /storage/group/cxs1024/default/pde_crossgraph
 python run_oracle_only.py --hidden 64 --n-layers 4 --cheb-order 4 --epochs 200
 echo "--- h96 cheb6 oracle ---"
 python run_oracle_only.py --hidden 96 --n-layers 4 --cheb-order 6 --epochs 200

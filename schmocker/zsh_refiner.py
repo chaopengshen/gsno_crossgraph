@@ -1,8 +1,8 @@
 """Refiner-aware eval: K-step DDPM denoising at inference time."""
 import argparse, json, os, sys, time, math
 import torch
-PDE = '/storage/group/cxs1024/default/cxs1024/pde_crossgraph'
-SCRIPTS = '/storage/group/cxs1024/default/cxs1024/schmocker_bench/scripts'
+PDE = '/storage/group/cxs1024/default/pde_crossgraph'
+SCRIPTS = '/storage/group/cxs1024/default/schmocker_bench/scripts'
 sys.path.insert(0, PDE); sys.path.insert(0, SCRIPTS)
 from zero_shot_eval import build_task_geom, build_sepfno_from_state
 from pde_fno_model_amp import RefinerScheduler
