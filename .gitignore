@@ -10,5 +10,3 @@ __pycache__/
 *.out
 ckpts_*/
 checkpoints/
-*.png
-*.pdf
