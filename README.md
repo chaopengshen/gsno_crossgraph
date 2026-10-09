@@ -1,101 +1,112 @@
 # Transferable, Time-Parallel Graph Dynamics via Space-Time Factorization
 
-Code for the NeurIPS 2026 paper (Yang, Shen, Behroozi). Graph-independent learned
-temporal operators + parameter-free spatial mixers, evaluated across four domains.
+How can a model learn dynamics on one graph and predict on another with different nodes and connectivity?
+This study introduces **space-time factorization**: shared, graph-independent local temporal operators coupled to spatial mixers whose learned parameters do not encode graph identity.
+The study identifies and control three sources of information leakage—graph-specific weights, identity features, and graph-correlated training distributions—and demonstrate zero-shot transfer across river networks, irregular PDE meshes, and traffic graphs.
+The framework supports both fixed graph operators and learned state attention; non-recurrent temporal solvers also enable time-parallel computation. Cross-geometry experiments further show how prediction improves as training geometries become more numerous and relevant to the target.
+
+**Accepted at NeurIPS 2026.** [Paper on OpenReview](https://openreview.net/forum?id=rjusfdj0um)
+
+**Wencong Yang, Chaopeng Shen, and Abdolmehdi Behroozi**<br>
+Department of Civil and Environmental Engineering, Penn State University
+
+![Space-time factorization separates shared local temporal operators from spatial mixing, controls three information leaks, and enables cross-graph transfer and time-parallel computation.](docs/method_schematic.png)
+
+*The model reuses learned weights on unseen graphs; non-recurrent implementations compute an output time window in one forward pass.*
+
+## Highlights
+
+| Domain | Transfer setting | Main result |
+|---|---|---|
+| River flood routing | Yangtze → Mississippi | A 27K-parameter SepGFNO achieves median NSE **0.998** on the boundary-conditioned operational evaluation and trains **5.5× faster** than stabilized GraphSAGE+GRU in a controlled one-epoch workload. |
+| Navier–Stokes prediction | Training meshes → five unseen geometries | Three-seed SepFNO mean relative vorticity error falls by about **28%** from 5 to 12 training geometries; SepTransolver shows a complementary trend with a different spatial mixer. |
+| Traffic forecasting | METR-LA → PEMS-BAY | SepGRU-v2 with dropout achieves **2.13 MAE** at the 30-minute horizon, within **12.9%** of a target-city-trained oracle. |
+
+## Models
+
+- **SepGFNO:** river routing with learned local Muskingum–Cunge coefficients, an FFT-IIR temporal solver, and fixed upstream propagation. [Model](scripts/river/models/scgsno_model.py); [sequential temporal ablation](scripts/river/models/sep_gfno_sequential_model.py).
+- **SepFNO:** cross-geometry PDE prediction with temporal Fourier layers and Chebyshev spatial mixing. [Expanded model](scripts/pde/expanded/pde_fno_model.py); [four-geometry model](scripts/pde/four_geometry/pde_fno_model.py).
+- **SepTransolver:** windowed PDE prediction with graph-independent Physics-Attention. [Model](scripts/pde/expanded/transolver_baseline.py).
+- **SepGRU:** cross-city traffic transfer with a shared node-wise GRU and feature-conditioned fixed multi-hop diffusion. [Model and experiments](scripts/traffic/traffic_v2.py). Its temporal processor is recurrent.
+
+## Getting started
+
+Use Python 3.12 and an NVIDIA GPU. Install the core dependencies from [requirements.txt](requirements.txt) in a dedicated environment. See [setup](docs/SETUP.md) for CUDA installation options, optional data-generation dependencies, and the external native MeshGraphNet baseline.
+
+Inputs, reference checkpoints, and reference results are distributed separately in the `deliver_data` bundle. Point `CROSSGRAPH_DATA_ROOT` to your copy (the default is `deliver_data/` inside the repository root); [data documentation](docs/DATA.md) describes its contents and checksum manifest.
+
+Run from the repository root:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu126
+python -m pip install -r requirements.txt
+export CROSSGRAPH_DATA_ROOT=/path/to/deliver_data
+source env.sh
+export CUDA_VISIBLE_DEVICES=0
+
+# Inspect a training entry point without starting a run.
+python -m scripts.traffic.traffic_v2 --help
+```
+
+New outputs default to `$CROSSGRAPH_DATA_ROOT/results/`. Set `CROSSGRAPH_RESULTS_ROOT` before sourcing `env.sh` to choose another output directory.
+
+## Running experiments
+
+After configuring the environment and data paths, choose a domain:
+
+```bash
+# River: train SepGFNO on Yangtze, then evaluate Mississippi transfer.
+bash scripts/river/train.sh
+python -m scripts.river.full_basin_operational_d50
+
+# PDE: train the four-geometry SepFNO model.
+bash scripts/pde/train.sh
+
+# PDE: one run in the expanded geometry-scaling study.
+POOL=5 SEED=101 bash scripts/pde/scaling_seeded.sh
+
+# Traffic: run the best SepGRU-v2 variant.
+python -m scripts.traffic.traffic_v2 --variant best
+```
+
+Evaluators generally default to supplied reference checkpoints. To evaluate newly trained models, select their checkpoint and results paths as described in [experiment instructions](docs/EXPERIMENTS.md). That guide also covers baseline comparisons, seeded scaling, composition controls, cylinder-flow transfer, and paper figures.
 
 ## Layout
 
-| dir | domain | model |
-|---|---|---|
-| `river/` | river routing (MERIT, Mississippi / Yangtze) | SepGFNO (FFT-IIR) — `river/lib/` is the library |
-| `pde/` | Navier–Stokes cross-geometry | SepFNO, SepTransolver, baselines |
-| `schmocker/` | Schmöcker 2024 cylinder flow vs MeshGraphNets (high-Re limitation) | SepFNO, MGN |
-| `traffic/` | METR-LA → PEMS-BAY | SepGRU |
-| `citation/` | GDABench ArnetMiner | appendix |
+```text
+scripts/
+  common/       shared paths and output helpers
+  river/        routing models, graph processing, training and evaluation
+  pde/          four-geometry and expanded protocols, training and evaluation
+  schmocker/    cylinder-flow conversion and evaluation
+  traffic/      cross-city models and parameter sweeps
+  citation/     citation-network transfer
+  analysis/     metric tables
+  figures/      figure rendering
+docs/           setup, experiment entries, data and protocol notes
+env.sh          configurable data and output paths
+```
 
-## Data and environment (ICDS)
+Large inputs, checkpoints, reference results, and generated experiment outputs live in the separate `deliver_data` bundle. The manuscript and the README's overview figure are included here.
 
-Everything lives under one shared root, readable by `cxs1024_collab`:
+## Documentation
 
-    P=/storage/group/cxs1024/default/pde_crossgraph
+1. [Setup](docs/SETUP.md): environment, paths and external dependencies.
+2. [Experiments](docs/EXPERIMENTS.md): training, evaluation and figure entries.
+3. [Data](docs/DATA.md): bundle contents and checksum inventory.
+4. [Protocols](docs/PROTOCOLS.md): experimental settings and interpretation limits.
 
-| what | path |
-|---|---|
-| NS geometries / data | `$P/GEO_files*`, `$P/NSE_data_*` (scaling pool: `NSE_data_15g`; held-out: `NSE_data_newgeom5`) |
-| PDE checkpoints | `$P/ckpts_*` (159 dirs) |
-| PDE results | `$P/multigeo_*.json` |
-| river | `$P/river_data/{data/dmc, river_GSNO/data, river_GSNO/missi_data, missi_river, merit_flowline}` |
-| traffic | `$P/traffic_data/{METR-LA, pems-bay, sensor_graph}` |
-| Schmöcker | `$P/schmocker_bench` → symlink to `/storage/group/cxs1024/default/schmocker_bench` |
-| PDE NSE solver data | `/storage/group/cxs1024/default/shared/Graph_solvers` |
-| **citation** | **not on ICDS** — see below |
+## Citation
 
-Environment (Python 3.10, torch 2.7.1+cu118) — every job script activates it:
-
-    source activate $P/conda_env/pde_env        # spec: $P/conda_env/pde_env.yml
-
-Job scripts use `--partition=mgc-mri --account=cxs1024_mri`.
-
-## Reproducing the headline PDE result: cross-geometry scaling
-
-**Canonical** — 5 pool sizes x 3 seeds, identical 100-epoch schedule, zero-shot on 5 unseen geometries:
-
-    cd $P
-    sbatch run_seeds.sh          # 5g and 12g, seeds 101/202/303
-    sbatch run_seeds_67g.sh      # 6g, 7g
-    sbatch run_seeds_9g.sh       # 9g
-    sbatch run_eval_seedcurve.sh # -> multigeo_SEEDCURVE.json   (uses pde/eval_multigeo.py)
-
-Expected (relative vorticity L2, mean of 3 seeds):
-
-| train geoms | car | cup | spiral | pistol | saw | mean | seed sd |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5  | 0.0652 | 0.1109 | 0.1668 | 0.0563 | 0.0623 | 0.0923 | 0.0037 |
-| 6  | 0.0717 | 0.1147 | 0.1759 | 0.0614 | 0.0675 | 0.0982 | 0.0065 |
-| 7  | 0.0591 | 0.1073 | 0.1544 | 0.0511 | 0.0549 | 0.0854 | 0.0068 |
-| 9  | 0.0426 | 0.0997 | 0.1177 | 0.0394 | 0.0360 | 0.0671 | 0.0014 |
-| 12 | 0.0431 | 0.0969 | 0.1176 | 0.0379 | 0.0359 | 0.0663 | 0.0005 |
-
-**Superseded — do not use for the paper:** `run_5g_ep200_seeds.sh`, `run_seeds_5g_ep200.sh`,
-`multigeo_UNIFORM_ep200.json`, `multigeo_fseries.json`. These mix training schedules
-(see pitfall 1) and single-seed runs, and produced an ordering that did not replicate.
-
-Checkpoints for the canonical table: `$P/ckpts_seed_{5,6,7,9,12}g_s{101,202,303}/SepFNO_ep100.pt`.
-
-## Other domains
-
-- **Schmöcker / MGN** — `schmocker/zsh_simple.py` (SepFNO/Transolver eval), MGN under
-  `$P/schmocker_bench/modulus/cylinder_flow_mgn/`. Per-task Re and RMSE:
-  `$P/schmocker_bench/results/re_vs_rmse.json` (Re in [9.6, 235.3]). SepFNO beats MGN
-  ~2x for Re < 47 and loses at Re >= 100 (phase drift of the single-shot temporal window).
-- **River** — library `river/lib/` (`config.py` holds all data paths); cross-basin
-  transfer `river/scripts/experiment_cross_basin.py`; dMC ground truth
-  `river/scripts/reproduce_dmc_icds.py` (reproduces dMC to R^2 = 1.0).
-- **Traffic** — `traffic/traffic_v2.py` (models, ablations, oracle), `traffic_transfer.py`
-  (cross-city). Pass data explicitly:
-  `--la-data-dir $P/traffic_data/METR-LA --bay-npz $P/traffic_data/pems-bay/preprocessed.npz`
-- **Citation** — `citation/citation_separation.py --data-dir <dir>` expects GDABench
-  ArnetMiner `{name}.mat` files. **Not on ICDS**: originals are on smallLinux at
-  `/mnt/sdb/cxs1024/gdabench/citation/`; also obtainable from the GDABench release.
-
-## Pitfalls (each of these cost us a rerun)
-
-1. **LR schedule is tied to `--epochs`.** `CosineAnnealingLR(T_max=args.epochs)`: a 300-epoch
-   run read at epoch 200 is still at ~25% LR and is *not* comparable to a 200-epoch run.
-   Resuming under a different `--epochs` restores the old `T_max` and restarts the cosine cycle.
-   Compare checkpoints only from runs with identical `--epochs`.
-2. **`--train-geos` takes names, never indices.** Numeric values match nothing, resolve to an
-   empty list, and the model "trains" on nothing while still writing checkpoints. Always check
-   that the log line `Train: [...]` is non-empty.
-3. **Resume picks up whatever is in the ckpt dir.** `rm -rf` the ckpt dir before relaunching an
-   aborted run, and check the `Resumed from` log line.
-4. **`--no-position`** gives `n_node_feat=6`; omitting it gives 8. Mixing them silently breaks
-   comparability. `pde/eval_multigeo.py` infers the config from the checkpoint and loads strictly.
-5. **SLURM `--export` splits on commas**, so `--export=TRAIN=a,b,c` passes only `a`.
-   Hardcode geometry lists inside the job script.
-6. **Line endings.** `.gitattributes` forces LF; a CRLF job script fails at the shebang on ICDS.
-
-## History
-
-The first commit is the code exactly as run, with original per-user ICDS paths (provenance).
-The second relocates all paths to the shared root above.
+```bibtex
+@inproceedings{yang2026transferable,
+  title={Transferable, Time-Parallel Graph Dynamics via Space-Time Factorization},
+  author={Yang, Wencong and Shen, Chaopeng and Behroozi, Abdolmehdi},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2026},
+  url={https://openreview.net/forum?id=rjusfdj0um}
+}
+```

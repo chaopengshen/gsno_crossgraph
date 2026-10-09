@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Source from an activated Python environment. Paths may be overridden first.
+GRAPHSTF_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="${GRAPHSTF_ROOT}${PYTHONPATH:+:${PYTHONPATH}}"
+export CROSSGRAPH_DATA_ROOT="${CROSSGRAPH_DATA_ROOT:-${GRAPHSTF_ROOT}/deliver_data}"
+export RIVER_DATA_ROOT="${RIVER_DATA_ROOT:-${CROSSGRAPH_DATA_ROOT}/river}"
+export PDE_DATA_ROOT="${PDE_DATA_ROOT:-${CROSSGRAPH_DATA_ROOT}/pde}"
+export CROSSGRAPH_ARTIFACT_ROOT="${CROSSGRAPH_ARTIFACT_ROOT:-${CROSSGRAPH_DATA_ROOT}/artifacts}"
+export CROSSGRAPH_RESULTS_ROOT="${CROSSGRAPH_RESULTS_ROOT:-${CROSSGRAPH_DATA_ROOT}/results}"
+export MERIT_FLOWLINE_ROOT="${MERIT_FLOWLINE_ROOT:-${CROSSGRAPH_DATA_ROOT}/maps/flowline}"
