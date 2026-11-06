@@ -5,7 +5,7 @@ This study introduces **space-time factorization**: shared, graph-independent lo
 The study identifies and control three sources of information leakage—graph-specific weights, identity features, and graph-correlated training distributions—and demonstrate zero-shot transfer across river networks, irregular PDE meshes, and traffic graphs.
 The framework supports both fixed graph operators and learned state attention; non-recurrent temporal solvers also enable time-parallel computation. Cross-geometry experiments further show how prediction improves as training geometries become more numerous and relevant to the target.
 
-**Accepted at NeurIPS 2026.** [Paper on OpenReview](https://openreview.net/forum?id=rjusfdj0um)
+**Accepted at NeurIPS 2026.** [Paper on OpenReview](https://neurips.cc/virtual/2026/loc/atlanta/poster/149253)
 
 **Wencong Yang, Chaopeng Shen, and Abdolmehdi Behroozi**<br>
 Department of Civil and Environmental Engineering, Penn State University
